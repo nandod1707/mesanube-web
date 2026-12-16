@@ -134,12 +134,18 @@ export function ShowcaseHero({
             </>
           )}
 
-          {/* Positioning wrapper (align X + center Y); the inner element floats. */}
-          <div className={`absolute top-1/2 w-[88%] max-w-[907px] -translate-y-1/2 ${ALIGN_X[align]}`}>
+          {/* Positioning wrapper (align X; below lg it hangs past the panel's bottom edge, lg+ centers Y). The inner element floats. */}
+          <div className={`absolute bottom-0 w-[88%] max-w-[907px] translate-y-[20%] lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 ${ALIGN_X[align]}`}>
             <div
               aria-label="Vista previa del panel de Mesanube mostrando comandas, mesas y reportes"
-              className="ipad-float-y relative w-full overflow-hidden rounded-[var(--radius-sm)] border-x-2 border-t-2 border-white/50 bg-black shadow-[var(--shadow-device)] sm:rounded-[var(--radius-lg)] lg:rounded-[var(--radius-2xl)]"
-              style={{ aspectRatio: '907 / 644' }}
+              className="ipad-float-y relative w-full overflow-hidden rounded-[var(--radius-sm)] border-x-2 border-t-2 border-white/50 bg-black shadow-[var(--shadow-device)] [aspect-ratio:var(--frame-ratio)] sm:rounded-[var(--radius-lg)] lg:rounded-[var(--radius-2xl)] lg:[aspect-ratio:907/644]"
+              style={
+                {
+                  // Below lg the frame hugs the screenshot: the inner screen spans 96% of the
+                  // width and starts 2% down, so this ratio leaves no black band at the bottom.
+                  '--frame-ratio': `${preview.width * 0.98} / ${preview.height * 0.96}`,
+                } as React.CSSProperties
+              }
             >
               <div className="absolute inset-[2%_2%_0_2%] overflow-hidden rounded-[var(--radius-xs)] sm:rounded-[var(--radius-sm)] lg:rounded-[var(--radius-md)]">
                 <Image
