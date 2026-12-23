@@ -19,7 +19,6 @@ export const MAIN_NAV: NavItem[] = [
   { href: '/#que-es', label: 'Qué es' },
   { href: '/funciones', label: 'Funciones' },
   { href: '/precios', label: 'Precios' },
-  { href: '/blog', label: 'Blog' },
   { href: '/soporte', label: 'Ayuda' },
 ]
 
